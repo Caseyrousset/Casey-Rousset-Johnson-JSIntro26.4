@@ -203,12 +203,13 @@ fetch("https://api.github.com/users/Caseyrousset/repos")
         return response.json();
     })
     // Second .then that originally console logged parsed json data to look through and locate repo names.
-    // Removed console.log and added a for loop that creates a li item with the repo name and appends it to the project ul.
+    // Added a for loop that creates a li item with the repo name and appends it to the project ul.
     .then(repositories => {
+        console.log(repositories);
         for (let i = 0; i < repositories.length; i++) {
             let project = document.createElement("li");
             // Iterates throught the repository array. Brackets to select from the array. Name to select the name key.
-            project.innerHTML = repositories[i].name;
+            project.textContent = repositories[i].name;
             projectList.appendChild(project);
         }
     })
