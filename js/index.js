@@ -133,7 +133,7 @@ messageForm.addEventListener("submit", function (event) {
             spanMessage.textContent = editField.value;
             editField.replaceWith(spanMessage);
             // Make edit button visible and hide save and cancel buttons
-            editButton.style.display = "inLine";
+            editButton.style.display = "inline";
             // Save and Cancel set to inline to stay on same line
             saveButton.style.display = "none";
             cancelButton.style.display = "none";
@@ -145,7 +145,7 @@ messageForm.addEventListener("submit", function (event) {
             spanMessage.textContent = originalMessage;
             editField.replaceWith(spanMessage);
             // Make edit button visible and hide save and cancel buttons
-            editButton.style.display = "inLine";
+            editButton.style.display = "inline";
             // Save and Cancel set to inline to stay on same line
             saveButton.style.display = "none";
             cancelButton.style.display = "none";
