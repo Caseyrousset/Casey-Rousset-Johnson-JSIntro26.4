@@ -177,6 +177,16 @@ ul li a {
 .messageText {
     color: aliceblue;
 }
-/* ============================== Comet Page ============================== */
 
-/* ============================== Raining Frogs Page ============================== */
+/* =============== Project Styles =============== */
+
+/* I copied the style from my skills section. I figured it would better present the repos.
+May need to change this if the list gets too long.
+removed height. */
+#Projects ul{
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    width: fit-content;
+    column-gap: 100px;
+}
