@@ -42,7 +42,7 @@ allSkills.forEach(function(item) {
 })
 
 
-// ====== ASYNC AND PROMISE ASSIGNMENT: LEAVE A MESSAGE ======
+// ====== LESSON 8: ASYNC AND PROMISE ASSIGNMENT: LEAVE A MESSAGE ======
 
 // Set a variable that selects the leave_message attribute of the Form element
 let messageForm = document.querySelector('[name="leave_message"]');
@@ -150,17 +150,13 @@ messageForm.addEventListener("submit", function (event) {
             saveButton.style.display = "none";
             cancelButton.style.display = "none";
         });
-    });
-
-// ===========================    
+    }); 
 
     // Append the remove button and edit/save/cancel buttons onto new messages
     newMessage.appendChild(editButton);
     newMessage.appendChild(saveButton);
     newMessage.appendChild(cancelButton);
     newMessage.appendChild(removeButton);
-
-    
 
     // Append new messages to the message list
     messageList.appendChild(newMessage);
@@ -186,3 +182,36 @@ function checkMessages() {
         messageSection.style.display = "block";
     };
 };
+
+// ====== LESSON 9: THE FETCH API ======
+
+// Not much to comment here. Everything is spelled out on the assingment page. 
+// Variable for Projects based on HTML ID
+const projectSection = document.querySelector("#Projects");
+// Variable for project list items based on empty unodered list in Project section.
+const projectList = projectSection.querySelector("ul");
+
+// Fetch api for my github repository data
+fetch("https://api.github.com/users/Caseyrousset/repos")
+    // First .then chain originaly to return json data.
+    // Added if statement to throw error in case of issues
+    .then(response => {
+        if (!response.ok) {
+            // Throws status to .catch below
+            throw new Error(response.status);
+        }
+        return response.json();
+    })
+    // Second .then that originally console logged parsed json data to look through and locate repo names.
+    // Added a for loop that creates a li item with the repo name and appends it to the project ul.
+    .then(repositories => {
+        console.log(repositories);
+        for (let i = 0; i < repositories.length; i++) {
+            let project = document.createElement("li");
+            // Iterates throught the repository array. Brackets to select from the array. Name to select the name key.
+            project.textContent = repositories[i].name;
+            projectList.appendChild(project);
+        }
+    })
+    // .catch used to catch error from earlier and log it in the console. I have it so Error response.status is logged.
+    .catch(error => console.error("Error", error));
