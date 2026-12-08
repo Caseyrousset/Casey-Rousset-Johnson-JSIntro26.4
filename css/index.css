@@ -1,4 +1,4 @@
-/* CSS for Casey Rousset-Johnson's Portfolio */
+/* CSS for Casey Rousset-Johnson's Portfolio index.html page */
 
 /* =============== General Styles =============== */
 body {
@@ -15,7 +15,6 @@ body {
         font-weight: bold;
         color: #e4bc92;
     }
-
 } 
 
 /* ============================== MAIN PAGE ==============================  */
@@ -67,23 +66,13 @@ section {
     margin: 20px;
 }
 
-/* Changed the bullets to small images of Comet */
-/* #Projects,
-#Experience,
-#Skills
-{
-    list-style-image: url("../images/comet-bullet-point.png");
-} */
-
 /* =============== About Styles =============== */
 #About {
     /* Alignment and content changes to about section */
     width: 95%;
-    margin: 0 auto 100px;
-    text-align: center;
+    margin: 0 auto 50px;
+    text-align: left;
 }
-
-
 
 /* =============== Project Styles ===============  */
 
@@ -189,4 +178,15 @@ removed height. */
     flex-wrap: wrap;
     width: fit-content;
     column-gap: 100px;
+}
+
+/* =============== Comet Page Styles =============== */
+
+
+
+/* =============== Frog Page Styles =============== */
+
+.frogheader,
+.frogpara {
+    margin-left: 20px;
 }

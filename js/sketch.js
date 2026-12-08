@@ -160,6 +160,9 @@ function draw() {
   textSize(30); //Made text large to draw attention of user
   text("Click to make it rain frogs!",25,50); //text is located at top of canvas
   
+  // =====================================================
+  text(`by Casey Rousset-Johnson`,25,390);
+  
 //Setting Frog to mouse position
   for (var frogi = 0; frogi < frogPosX.length;frogi++){ //for loop that is based on array length
 
@@ -231,3 +234,13 @@ mouseClicked = function(){
     frogPosX.push(mouseX);
     frogPosY.push(mouseY);
 };
+
+let today = new Date();
+let thisYear = today.getFullYear();
+
+let footer = document.createElement("footer");
+document.body.appendChild(footer);
+
+let copyright = document.createElement("p");
+copyright.innerHTML = `&copy; ${thisYear} Casey Rousset-Johnson`;
+footer.appendChild(copyright);
