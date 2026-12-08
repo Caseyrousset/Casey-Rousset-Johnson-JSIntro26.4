@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="OpenAPI" content="HTML, Portfolio, Open API Page">
+    <title>OpenAPI</title>
+
+    <!-- Link to CSS Sheet -->
+    <link rel="stylesheet" href="css/openapi.css">
+
+    <!-- IBM Plex from Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&display=swap" rel="stylesheet">
+
+    <link rel="icon" href="images/comet-bullet-point.png">
+</head>
+
+<!-- script for adding chart (line chart in this case) -->
+
+<body>
+    <!-- Header with page name -->
+    <header> 
+        <h1>OPEN API PAGE: TODAY'S TEMPERATURE AND CHANCE OF RAIN IN SAN DIEGO, CA</h1>
+    </header>
+
+    <!-- Time in san Diego statement -->
+    <h3 id="sdTime"></h3>
+
+    <!-- Nav Bar -->
+    <nav>
+        <!-- Link to portfolio page -->
+        <button id="btn-temperature">Temperature</button>
+        <button id="btn-precipitation">Precipitation</button>
+        <button><a class= "navbutton" href="index.html" target="_self" rel="noopener noreferrer">Return to Casey Rousset-Johnson's Portfolio</a></button>
+    </nav>
+
+    <!-- Weather data from Open-Meteo to be displayed here -->
+    <main id="display"></main>
+
+    <script src="js/openapi.js"></script>
+</body>
+</html>

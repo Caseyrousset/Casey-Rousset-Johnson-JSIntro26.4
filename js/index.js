@@ -1,3 +1,5 @@
+/* JS file for Casey Rousset-Johnson's Portfolio index.html Page */
+
 // variable for the message section
 let messageSection = document.querySelector("#Messages");
 
