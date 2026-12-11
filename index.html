@@ -1,9 +1,10 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Casey Rousset-Johnson's Portfolio</title>
     <meta charset="UTF-8"> 
-    <meta name="keywords" content="HTML, Portfolio, Lesson 5">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Casey Rousset-Johnson | Portfolio</title>
+    <meta name="description" content="Portfolio of Casey Rousset-Johnson">
 
     <!-- Link to CSS Sheet -->
     <link rel="stylesheet" href="css/index.css">
@@ -13,129 +14,171 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&display=swap" rel="stylesheet">
 
+    <!-- Favicon -->
     <link rel="icon" href="images/comet-bullet-point.png">
 </head>
 
 <body>
-    <!-- Header with name -->
 
+    <!-- Header with name -->
     <header> 
-        <h1>Hi, I'm Casey Rousset-Johnson!</h1>
+        <div class="header-container">
+            <h1>Casey Rousset-Johnson</h1>
+            <p>Aspiring Web Developer | CTD Student</p>
+        </div>
     </header>
 
     <!-- Nav Bar -->
     <nav>
         <ul>
-            <li><a href="#About">About</a></li>
-            <li><a href="#Projects">Projects</a></li>
-            <li><a href="#Experience">Experience</a></li>
-            <li><a href="#Skills">Skills</a></li>
-            <li><a href="#Connect">Connect</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#connect">Connect</a></li>
             <li><a href="#submit_message">Leave a Message</a></li>
             
             <!-- Lesson 10 open api page link -->
             <li><a href="openapi.html" target="_self" rel="noopener noreferrer">Open API</a></li>
-
-            <!-- Additional pages not part of the Assignment requirements -->
-            <li><a href="comet.html" target="_blank" rel="noopener noreferrer">Comet</a></li>
-            <li><a href="frog.html" target="_blank" rel="noopener noreferrer">Frogs</a></li>
         </ul>
     </nav>
 
-    <!-- About Section using id selector -->
-    <section id="About">
-        <h2>About</h2>
-        <p>I am a geologist by education, a videogame and boardgame enthusiast, an avid hiker, and an aspiring web developer. I hold a bachelor's degree in Geology and previously worked for a geotechnical engineering firm as a geologist. I've earned a certificate of completion from Stanford's Code in Place program and am currently participating in the Code the Dream program.</p>
-        <P>I'm excited to to combine my experience in geology with my journey through web development to show off my creativity and explore new possibilities. My experience in geology has taught me how everything comes in layers, whether it be the rocks beneath our feet or the intricacies in coding. I'm always looking forward to learning something new, tackling a challenge, and discovering where this journey in technology will take me!</p>
-    </section>
+    <!-- Main Content -->
+    <main>
 
-    <!-- Projects Section using id selector -->
-    <section id="Projects">
-        <h2>Projects</h2>
-        <ul></ul>
-    </section>
+        <!-- About Section -->
+        <section id="about" class="content-section">
+            <h2>About</h2>
+            <p>I am a geologist by education, a lifelong video game and board game enthusiast, an avid hiker, and an aspiring web developer. I hold a bachelor's degree in Geology and have professional experience working as a geologist for a geotechnical engineering firm. I have also earned a Certificate of Completion from Stanford's Code in Place program and am currently continuing my development journey through the Code the Dream program.</p>
+            <P>I am excited to bring my background in geology together with my growing skills in web development to express my creativity, solve problems, and explore new possibilities. My experience in geology has taught me to appreciate how complex systems are built layer by layer, whether examining the rocks beneath our feet or understanding the intricacies of code. I enjoy learning new things, embracing challenges, and finding creative ways to approach problems.</p>
+        </section>
 
-    <!-- Experience Section using id selector -->
-    <section id="Experience">
-        <h2>Experience</h2>
-        <ul>
-            <li>
-                <div class="experience-title">
-                    <h3>Certificate of completion from Code in Place</h3>
-                    <h3>2026</h3>
-                </div>
-                <p>Completed the Code in Place program, gaining skills in Python.</p>
-            </li>
-            <li>
-                <div class="experience-title">
-                    <h3>Staff Geologist at a Geotechnical Engineering Firm</h3>
-                    <h3>2022 - 2026</h3>
-                </div>
-                <p>Worked as a geologist for a geotechnical engineering firm, conducting field investigations, analyzing soil and rock samples, and providing recommendations for construction projects.</p>
-            </li>
-        </ul>
-    </section>
+        <!-- Projects Section -->
+        <section id="projects" class="content-section">
+            <h2>Projects</h2>
+            <ul>
+                <!-- Populates with JavaScript -->
+            </ul>
+        </section>
 
-    <!-- Skills Section using id selector -->
-    <section id="Skills">
-        <h2>Skills</h2>
-        <ul></ul>
-    </section>
+        <!-- Experience Section -->
+        <section id="experience" class="content-section">
+            <h2>Experience</h2>
+            <ul>
 
-    <!-- Connect Section using id selector -->
-    <section id="Connect">
-        <h2>Connect</h2>
-        <ul>
-            <li><a href="https://www.linkedin.com/in/caseyfrj/">
-                <img src="./images/LI-In-Bug.png" alt="LinkedIn logo" width="30" height="30">
-            </a></li>
-            <li><a href="https://github.com/caseyrousset">
-                <img src="./images/GitHub_Invertocat_Black.png" alt="GitHub logo" width="30" height="30">
-            </a></li>
-        </ul>
-    </section>
+                <!-- Code In Place Experience Item -->
+                <li>
+                    <article class="experience-card">
+                        <div class="experience-title">
+                            <h3>Code in Place</h3>
+                            <!-- time tag makes the date machine-readable, based on the tutorials I followed. Not really needed for this project, but I end up using it in the css anyway -->
+                            <time datetime="2026">2026</time>
+                        </div>
+                        <p class="experience-description">Certificate of Completion</p>
+                        <p>Completed the Code in Place program, developing foundational programming skills in Python.</p>
+                    </article>        
+                </li>
 
+                <!-- Staff Geologist Experience Item -->
+                <li>
+                    <article class="experience-card">
+                        <div class="experience-title">
+                            <h3>Group Delta, Inc.</h3>
+                            <time datetime="2022/2026">2022 - 2026</time>
+                        </div>
+                        <p class="experience-description">Staff Geologist</p>
+                        <p>Conducting field investigations, analyzing soil and rock samples, and providing recommendations for construction projects.</p>
+                    </article>
+                </li>
+            </ul>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="content-section">
+            <h2>Skills</h2>
+            <ul>
+                <!-- Populates with JavaScript -->
+            </ul>
+        </section>
+
+    <!-- Connect Section -->
+        <section id="connect" class="content-section">
+            <h2>Connect</h2>
+
+            <!-- Logos for social media links -->
+            <ul>
+                <!-- Email Symbol -->
+                <li>
+                    <!-- aria-label for accessibility -->
+                    <a href="mailto:caseyrousset@gmail.com" target="_blank" rel="noopener noreferrer" aria-label="Email">
+                    <img src="images/mail_9068877.png" alt="email logo" width="32" height="32">
+                    </a>
+                    <p>Email Me</p>
+                </li>
+
+                <!-- LinkedIn Logo -->
+                <li>
+                    <!-- aria-label for accessibility -->
+                    <a href="https://www.linkedin.com/in/caseyfrj/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile">
+                    <img src="./images/LI-In-Bug.png" alt="LinkedIn logo" width="32" height="32">
+                    </a>
+                    <p>LinkedIn</p>
+                </li>
+
+                <!-- GitHub Logo -->
+                <li>
+                    <a href="https://github.com/caseyrousset" target="_blank" rel="noopener noreferrer" aria-label="GitHub Profile">
+                    <img src="./images/GitHub_Invertocat_Black.png" alt="GitHub logo" width="32" height="32">
+                    </a>
+                    <p>GitHub</p>
+                </li>
+            </ul>
+        </section>
 
 <!-- ASYNC AND PROMISE ASSIGNMENT: LEAVE A MESSAGE -->
-    <section id="submit_message">
-        <!-- Header for messages -->
-        <h2>Leave a Message</h2>
+        <section id="submit_message" class="content-section">
+            <!-- Header for messages -->
+            <h2>Leave a Message</h2>
 
-        <!-- Message form with inputs -->
-        <form name="leave_message">
+            <!-- Message form with inputs -->
+            <form name="leave_message">
 
-            <!-- input element is a void tag! -->
-            <!-- Required attribute is a boolean set to true -->
-            <div>
-                <label>Name:
-                    <br>
-                    <input type="text" name="usersName" required> 
-                </label>
+                <!-- input element is a void tag! -->
+                <!-- Required attribute is a boolean set to true -->
+                 <!-- given form-row class to style both inputs as a row -->
+                <div class="form-row">
 
-                <br>
+                    <div class="form-input">
+                        <label for="usersName">Name:</label>
+                        <input type="text" id="usersName" name="usersName" required> 
+                    </div>
+                
+                    <div class="form-input">
+                        <label for="usersEmail">Email:</label>
+                        <input type="email" id="usersEmail" name="usersEmail" required>
+                    </div>
 
-                <label>Email:
-                    <br>
-                    <input type="email" name="usersEmail" required>
-                </label>
-            </div>
+                </div>
 
-            <!-- Text area element  -->
-            <label>Message:
-                <br>
-                <textarea name="usersMessage" required></textarea>
-            </label>
+                <!-- Text area element  -->
+                <div class="form-input">
+                    <label for="usersMessage">Message:</label>
+                        <textarea id="usersMessage" name="usersMessage" rows="5" required></textarea>
+                </div>
+                
+                <!-- Button Element -->
+                <button type="submit">Submit</button>
+            </form>
+        </section>
 
-            <!-- Button Element -->
-            <button type="submit">Submit</button>
-        </form>
-    </section>
-
- <!-- ASYNC AND PROMISE ASSIGNMENT: Message List -->   
-    <section id="Messages">
-        <h2>Messages</h2>
-        <ul></ul>
-    </section>
+ <!-- ASYNC AND PROMISE ASSIGNMENT: MESSAGE LIST -->   
+        <section id="messages" class="content-section">
+            <h2>Messages</h2>
+            <ul>
+                <!-- Populates with JavaScript and user input -->
+            </ul>
+        </section>
+    </main>
 
     <script src="js/index.js"></script>
 </body>

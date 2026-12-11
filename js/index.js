@@ -1,7 +1,7 @@
 /* JS file for Casey Rousset-Johnson's Portfolio index.html Page */
 
 // variable for the message section
-let messageSection = document.querySelector("#Messages");
+let messageSection = document.querySelector("#messages");
 
 // variable for the unordered list in the message section
 let messageList = messageSection.querySelector("ul");
@@ -19,13 +19,14 @@ document.body.appendChild(footer);
 let copyright = document.createElement("p");
 copyright.innerHTML = `&copy; ${thisYear} Casey Rousset-Johnson`;
 footer.appendChild(copyright);
+footer.style.marginLeft = "20px";
 
 
 // ====== SKILLS ===== //
 
 let skills = ["JavaScript", "HTML", "CSS", "GitHub"];
 
-let skillsSection = document.querySelector("#Skills");
+let skillsSection = document.querySelector("#skills");
 let skillsList = skillsSection.querySelector("ul");
 
 for (let i = 0; i < skills.length; i++) {
@@ -36,13 +37,22 @@ for (let i = 0; i < skills.length; i++) {
 
 let allSkills = skillsList.querySelectorAll("li");
 
+// add event listener to change skill to red as per the assignment challenge.
 allSkills.forEach(function(item) {
     item.addEventListener("click", function() {
         item.style.fontWeight = "bold";
         item.style.color = "#FF5C35";
+        setTimeout(resetSkills, 3000);
     });
 })
 
+// Did not like the look of the skills so I set a timeout to reset the skills back to normal after 3 seconds.
+function resetSkills() {
+    allSkills.forEach(function(item) {
+        item.style.fontWeight = "normal";
+        item.style.color = "var(--primary)";
+    });
+}
 
 // ====== LESSON 8: ASYNC AND PROMISE ASSIGNMENT: LEAVE A MESSAGE ======
 
@@ -133,6 +143,8 @@ messageForm.addEventListener("submit", function (event) {
         saveButton.addEventListener("click", function() {
             // Set message in span element to message in edit field
             spanMessage.textContent = editField.value;
+            // Update originalMessage to the new value
+            originalMessage = editField.value; 
             editField.replaceWith(spanMessage);
             // Make edit button visible and hide save and cancel buttons
             editButton.style.display = "inline";
@@ -189,7 +201,7 @@ function checkMessages() {
 
 // Not much to comment here. Everything is spelled out on the assingment page. 
 // Variable for Projects based on HTML ID
-const projectSection = document.querySelector("#Projects");
+const projectSection = document.querySelector("#projects");
 // Variable for project list items based on empty unodered list in Project section.
 const projectList = projectSection.querySelector("ul");
 
@@ -210,9 +222,21 @@ fetch("https://api.github.com/users/Caseyrousset/repos")
         console.log(repositories);
         for (let i = 0; i < repositories.length; i++) {
             let project = document.createElement("li");
+            let projectCard = document.createElement("article");
+            let projectTitle = document.createElement("a");
+            projectTitle.href = repositories[i].svn_url;
+            projectTitle.textContent = repositories[i].name;
+            projectTitle.classList.add("project-title");
+            let projectDate = document.createElement("div");
+            projectDate.classList.add("project-date");
             // Iterates throught the repository array. Brackets to select from the array. Name to select the name key.
-            project.textContent = repositories[i].name;
+            // projectTitle.innerHTML = `<a href="${repositories[i].url}">${repositories[i].name}</a>`;
+            projectDate.textContent = new Date(repositories[i].created_at).getFullYear();
             projectList.appendChild(project);
+            project.appendChild(projectCard);
+            projectCard.classList.add("project-card");
+            projectCard.appendChild(projectTitle);
+            projectCard.appendChild(projectDate);            
         }
     })
     // .catch used to catch error from earlier and log it in the console. I have it so Error response.status is logged.

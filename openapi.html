@@ -21,23 +21,34 @@
 <body>
     <!-- Header with page name -->
     <header> 
-        <h1>OPEN API PAGE: TODAY'S TEMPERATURE AND CHANCE OF RAIN IN SAN DIEGO, CA</h1>
+        <h1>OPEN API PAGE: TOMORROW'S FORCAST</h1>
+        <h2>WILL IT BE A GOOD DAY TO HIKE IN SAN DIEGO, CA?</h2>
     </header>
-
-    <!-- Time in san Diego statement -->
-    <h3 id="sdTime"></h3>
 
     <!-- Nav Bar -->
     <nav>
         <!-- Link to portfolio page -->
-        <button id="btn-temperature">Temperature</button>
-        <button id="btn-precipitation">Precipitation</button>
-        <button><a class= "navbutton" href="index.html" target="_self" rel="noopener noreferrer">Return to Casey Rousset-Johnson's Portfolio</a></button>
+        <button id="btn-temperature" class="icon-temp">Temperature</button>
+        <button id="btn-precipitation" class="icon-precip">Precipitation</button>
+        <button class="icon-return"><a class= "navbutton" href="index.html" target="_self" rel="noopener noreferrer">Return to Casey's Portfolio</a></button>
     </nav>
 
     <!-- Weather data from Open-Meteo to be displayed here -->
-    <main id="display"></main>
+    <main id="display">
+        <div id="tomorrow-date"></div>
+        <div id="hiking-condition"></div>
+        <!-- Container for weather chart -->
+        <div class="weather-chart-container">
+            <div id="placeholder">
+                <p>Select the Temperature or Preciptation buttons above to view tomorrow's forcast.</p>
+            </div>
+            <canvas id="weatherChart"></canvas>
+        </div>
+    </main>
 
+    <!-- Here I am loading theChart.js library via CDN. NEEDS TO GO BEFORE THE OPENAPI SCRIPT! -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- OpenAPI Script -->
     <script src="js/openapi.js"></script>
 </body>
 </html>
