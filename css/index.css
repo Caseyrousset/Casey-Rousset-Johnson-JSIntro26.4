@@ -1,27 +1,98 @@
 /* CSS for Casey Rousset-Johnson's Portfolio index.html page */
 
-/* =============== General Styles =============== */
-body {
-    background-color: #304249;
-    color: #bee0b0;
-    margin: 0;
+/* ============================== COLOR VARIABLES ==============================  */
 
+/* Based on some youtube tutorials I decided to put my colors into variables */
+/* :root is a pseudo-class that targets the top parent element, <html> in this case */
+:root {
+    /* Added these colors to make the page look more "modern". */
+    --background: #304249;
+    /* slight variance from background */
+    --surface: #3c5057;
+    /* add visual distinction on hover */
+    --surface-hover: #465d64;
+
+    --primary: #bee0b0;
+    --accent: #e4bc92;
+    --text: #f1f1e9;
+    --muted: #c0c9c5;
+
+    --border: rgba(228, 188, 146, 0.4);
+}
+
+/* =============== General Styles =============== */
+
+/* Standard box-sizing/ and scroll styles */
+* {
+    box-sizing: border-box;
+    /* Makes navigation from an anchor tag smooth */
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--background);
+    color: var(--text);
+    /* vh is the percent of the viewport height */
+    min-height: 100vh;
+    margin: 0;
     /* Font from Google Fonts */
     font-family: 'IBM Plex Sans', sans-serif;
-    
-    /* font,size, weight of headings */
-    h2 {
-        font-size: 2em;
-        font-weight: bold;
-        color: #e4bc92;
-    }
-} 
+    font-size: 16px;
+    line-height: 1.7;
+}
 
-/* ============================== MAIN PAGE ==============================  */
+
+/* Make headers and paragraphs fit a little cleaner */
+h1, h2, h3, p {
+    margin-top: 0;
+}
+
+/* font, color. and spacing of h2 headings */
+h2 {
+    font-size: 2rem;
+    margin-bottom: 20px;
+    color: var(--accent);
+}
+
+/* color of h3 headings */
+h3 {
+    color: var(--primary);
+}
+
+/* ============================== MAIN CONTENT ==============================  */
+
+/* =============== Header Styles =============== */
+
+header {
+    /* My photo taken from the peak of Cowles Mountain, CA */
+    background-image: url("../images/Mountain.jpeg");
+    /* fill container while keeping photo proportionate, cropped the photo here but looks great to me */
+    background-size: cover;
+    /* center the background image and text */
+    background-position: center;
+    text-align: center;
+    padding: 50px 20px;
+    
+}
+
+/* Change the header text color to pop out against the background */
+.header-container h1 {
+    color: var(--background);
+    /* Clamp to scale text to screen size (and setting min/max sizes) */
+    font-size: clamp(2rem, 3vw, 2.5rem);
+    /* added text shadow to make my name pop out a little bit*/
+    text-shadow: 1px 1px 2px var(--muted);
+}
+
+header p {
+    /* root em scales to html size vs immediate parent */
+    font-size: 1.1rem;
+    color: var(--accent);
+}
 
 /* =============== Navigation Bar Styles =============== */
 nav {
-    background-color: #e4bc92;
+    background-color: var(--accent);
     /* sticky based on optional challenge */
     position: sticky;
     top: 0;
@@ -31,162 +102,277 @@ nav {
 nav ul {
     list-style: none;
     display: flex;
+    /* flex-wrap to wrap navbar when it page gets to narrow */
+    flex-wrap: wrap;
     /* took me a while to figure out how to center the items and put space between them */
     justify-content: center;
-    gap: 20px;
-    
+    gap: 10px 25px;
     margin: 0;
-    padding: 5px;
+    padding: 5px 15px;
 }
 
 /* Link styles in Nav Bar */
 nav ul li a {
+    display: inline-block;
+    padding: 5px;
     /* remove underline from links and make text easier to read*/
     text-decoration: none;
-    color: #304249;
+    color: var(--background);
     font-weight: bold;
 }
 
-/* =============== Header Styles =============== */
-header {
-    background-image: url("../images/Mountain.jpeg");
-    background-size: 100% 100%;
-    background-repeat: no-repeat;
-    background-position: center;
-
-    /* background-color: #0e8fc6; */
-    color: rgb(52, 52, 52);
-    padding: 20px;
-    text-align: center;
+/* subtle color change on mouse hover */
+nav ul li a:hover {
+    color: var(--surface-hover);
+    transform: scale(1.1);
 }
 
 /* =============== Section Styles =============== */
 /* spacing added between sections and edges of page */
-section {
-    margin: 20px;
+main {
+    /* min function to control the width. 1200px taken from VS code suggestion but seems to work fine */
+    width: min(90%, 1200px);
+    margin: 40px auto;
+}
+
+/* Unified styling for each section instead of individual styles */
+.content-section {
+    margin-bottom: 30px;
+    padding: 30px;
+    /* slight color change in each section just to better seperate them */
+    background-color: var(--surface);
+    /* added border box */
+    border: 1px var(--border) solid;
+    /* rounded border corners */
+    border-radius: 8px;
+    /* shadows to make each box section pop out a little bit */
+    box-shadow: 0 4px 6px #0000001a;
 }
 
 /* =============== About Styles =============== */
-#About {
-    /* Alignment and content changes to about section */
-    width: 95%;
-    margin: 0 auto 50px;
-    text-align: left;
-}
+
+/* removed individual styling of the about section */
 
 /* =============== Project Styles ===============  */
 
-ul li a {
-    /* remove underline from links and make text easier to read*/
-    color: #bee0b0;
+/* Simply lists projects from GitHub API. Will likely need to adjust styling as more projects are added */
+#projects ul {
+    list-style: none;
+    gap: 20px;
     font-weight: bold;
+    padding: 0;
+    color: var(--primary);
+    display: flex;
+    flex-direction: column;
+}
+
+/* bordered cards to display each experience items */
+.project-card {
+    display:flex;
+    padding: 10px;
+    /* rounded border corners */
+    border-radius: 8px;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 5px 20px;
+}
+
+.project-title {
+    text-decoration: none;
+    color: var(--primary);
+}
+
+.project-date {
+    color: var(--accent);
+}
+
+/* hover effect to make experience cards stand out a little bit */
+.project-card:hover {
+    background-color: var(--surface-hover);
+
 }
 
 /* =============== Experience Styles ===============  */
 
-/* Useed flexbox and justify-content to align job titles and dates at the opposit ends of the page */
+/* Useed flexbox to separate job titles and dates. */
 
-#Experience ul li {
+#experience ul {
     list-style: none;
-    border: 1px #e4bc92 solid;
-    padding: 0 10px;
-    margin-bottom: 10px;
+    padding: 0;
+    margin: 0;
+    /* set to column so that the items stack vertically */
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* bordered cards to display each experience items */
+.experience-card {
+    padding: 10px;
+    /* made top border visible to distinguish the cards. Not sure if I like it */
+    border-top: 1px var(--accent) solid;
+    /* rounded border corners */
+    border-radius: 8px;
+}
+
+/* hover effect to make experience cards stand out a little bit */
+.experience-card:hover {
+    background-color: var(--surface-hover);
+
 }
 
 .experience-title {
     display: flex;
     justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 5px 20px;
+}
+
+
+.experience-title time {
+    color: var(--accent);
+    font-weight: bold;
 }
 
 /* =============== Skills Styles ===============  */
 
-#Skills ul{
-    display: flex;
-    flex-direction: column;
-    flex-wrap: wrap;
-    height: 100px;
-    width: fit-content;
-    column-gap: 100px;
+#skills ul {
+    /* skills are pulled from JS and arranged in a grid. I originally had the skills lised as simple text but it didn't look great and it seemed a bit crowded */
+    display: grid;
+    /* grid-template-columns to setup grid. Auto-fit makes the columns adjust based on space. Minmax here sets smallest column width and fr is a unit that represents a fraction of the available space. */
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 10px;
+    /* remove bullets */
+    list-style: none;
+    /* Remove padding to align skill items better */
+    padding: 0;
+}
 
-    /* display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    grid-template-rows: auto; */
+#skills li {
+    padding: 10px 10px;
+    background-color: var(--background);
+    /* rounded border to distinguish the skills easier */
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    text-align: center;
+    color: var(--primary);
+    font-weight: bold;
 }
 
 /* =============== Connect Styles ===============  */
 
 /* removed bullet points and displayed logos horizontally */
-#Connect ul{
+#connect ul{
     list-style: none;
-    padding-left: 20px;
+    padding-left: 0;
     gap: 20px;
     display: flex;
+}
+
+
+#connect ul li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* used hover and transfrom to make the icons bounce a bit just for fun. Looks like there are a lot of fun things you can do with a:hover img {} !!!!!*/
+#connect a:hover img {
+    transform: scale(1.2);
 }
 
 /* =============== Message Styles =============== */
 
-#submit_message {
-    max-width: 80%;
-    border-radius: 8px;
-    /* background-color: #3e4a47; */
-    text-align: left;
-}
+/* =============== Form Styles =============== */
 
+/* Organize form with flexbox */
 #submit_message form {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-}
-
-#submit_message form div {
-    display: flex;
-    gap: 10px;
-}
-
-#submit_message textarea {
-    resize: none;
-    min-height: 80px;
-    max-height: 300px;
-    /* REPLACE THIS WITH A % or MAZ WIDTH RULE */
-    min-width: 390px;
-}
-
-#Messages ul {
-    list-style: none;
     display: flex;
     flex-direction: column;
     gap: 20px;
 }
 
-#submit_message form button {
-    max-width: 100px;
+/* Set grid using display: grid and align in with grid-template-columns */
+.form-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
 }
 
-/* TEST */
-.messageText {
-    color: aliceblue;
-}
-
-/* =============== Project Styles =============== */
-
-/* I copied the style from my skills section. I figured it would better present the repos.
-May need to change this if the list gets too long.
-removed height. */
-#Projects ul{
+/* This makes a little space between label name and input fields */
+.form-input {
     display: flex;
     flex-direction: column;
-    flex-wrap: wrap;
-    width: fit-content;
-    column-gap: 100px;
+    gap: 6px;
 }
 
-/* =============== Comet Page Styles =============== */
+/* Set label color and make bold */
+.form-input label {
+    color: var(--primary);
+    font-weight: bold;
+}
+
+.form-input input,
+.form-input textarea {
+    /* prevents input area from overflowing*/
+    width: 100%;
+    padding: 12px;
+    /* round input area corners */
+    border-radius: 6px;
+}
+
+/* stop textarea from being resized */
+.form-input textarea {
+    resize: none;
+    min-height: 120px;
+}
+
+#submit_message button {
+    /* fit-content so that button does't stretch across the container */
+    width: fit-content;
+    padding: 10px 20px;
+    background-color: var(--accent);
+    color: var(--background);
+    /* remove border to keep button looking clean and round button */
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    /* set cursor to pointer on hover to make it clear that the button is interactive */
+    cursor: pointer;
+}
+
+/* Change color of button on hover and make jump slightly */
+#submit_message button:hover {
+    background-color: var(--primary);
+    transform: translatey(-2px);
+}
+
+/* =============== Submit Styles =============== */
 
 
+#messages ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 0;
+}
 
-/* =============== Frog Page Styles =============== */
+.messageText {
 
-.frogheader,
-.frogpara {
-    margin-left: 20px;
+    color: var(--text);
+}
+
+.messageText a {
+    color: var(--accent);
+    text-decoration: none;
+    display: inline-block;
+}
+
+.messageText a:hover {
+    transform: scale(1.1);
+}
+
+.messageText a:before {
+    content: "\2709\FE0F  ";
 }
