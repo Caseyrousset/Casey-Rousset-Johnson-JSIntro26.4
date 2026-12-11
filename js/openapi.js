@@ -66,7 +66,7 @@ async function fetchTemperature() {
                     // degree symbol is shift+option(alt on my keyboard)+8
                     label: "Temperature (°F)",
                     fill: true,
-                    tenstion: 0.1,
+                    tension: 0.1,
                     pointRadius: 3,
                     pointBackgroundColor: "#ff8400",
                     borderColor: "#4bc0c0",
@@ -78,7 +78,7 @@ async function fetchTemperature() {
             },
             options: {
                 responsive: true,
-                maintainAspectRation: true,
+                maintainAspectRatio: true,
                 plugins: {
                     legend: {display:false},
                     title: {
